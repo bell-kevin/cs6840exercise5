@@ -1,0 +1,93 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{CS 6840: Formal System Design\\Homework Solution\\Exercise 3.18}
+\author{Kevin Bell and Angelie Reyes-Sosa}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Exercise 3.18}
+
+\textbf{Consider the following transition system $TS$ (without atomic propositions):}
+
+\vspace{1em}
+\emph{[See attached diagram for transition system structure.]}
+\vspace{1em}
+
+\noindent
+\textbf{Decide which of the following fairness assumptions $\mathcal{F}_i$ are realizable for $TS$. Justify your answers!}
+\begin{itemize}
+    \item[(a)] $\mathcal{F}_1 = (\{\{\alpha\}\},\ \{\{\delta\}\},\ \{\{\alpha, \beta\}\})$
+    \item[(b)] $\mathcal{F}_2 = (\{\{\delta, \alpha\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$
+    \item[(c)] $\mathcal{F}_3 = (\{\{\alpha, \delta\},\ \{\beta\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$
+\end{itemize}
+
+\section*{Solution}
+
+Let a fairness assumption $\mathcal{F} = (\mathcal{F}_1, \mathcal{F}_2, \mathcal{F}_3)$ be \textit{realizable} for $TS$ if there is an infinite run such that for every set $F \in \mathcal{F}_i$ for $i=1,2,3$, at least one transition in $F$ occurs infinitely often on the run.
+
+\bigskip
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{$\mathcal{F}_1 = (\{\{\alpha\}\},\ \{\{\delta\}\},\ \{\{\alpha, \beta\}\})$}
+
+    \textit{Requirement:} There is a run where $\alpha$ occurs infinitely often, $\delta$ occurs infinitely often, and at least one of $\alpha$ or $\beta$ occurs infinitely often.
+
+    \textit{Justification:}\\
+    Consider the following infinite run:
+    \begin{itemize}
+        \item Visit $s_1$ infinitely often via self-loop $\delta$.
+        \item Visit $s_2$ and $s_0$ using $\alpha$ transitions: $s_1 \xrightarrow{\alpha} s_2 \xrightarrow{\alpha} s_0 \xrightarrow{\beta} s_1$.
+        \item Traverse the $s_1 \xrightarrow{\beta} s_4 \xrightarrow{\beta} s_1$ cycle to ensure $\beta$ occurs infinitely often if desired.
+    \end{itemize}
+    By cycling through these transitions, both $\alpha$ and $\delta$ can occur infinitely often, and $\alpha$ or $\beta$ (or both) also occur infinitely often.
+
+    \textbf{Conclusion:} \emph{$\mathcal{F}_1$ is realizable for $TS$.}
+
+    \bigskip
+
+    \item \textbf{$\mathcal{F}_2 = (\{\{\delta, \alpha\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$}
+
+    \textit{Requirement:} There is a run where at least one of $\delta$ or $\alpha$ occurs infinitely often, at least one of $\alpha$ or $\beta$ occurs infinitely often, and $\delta$ occurs infinitely often.
+
+    \textit{Justification:}\\
+    The run described in part (a) already ensures that:
+    \begin{itemize}
+        \item $\delta$ occurs infinitely often (by remaining or returning to $s_1$).
+        \item $\alpha$ occurs infinitely often (by moving through $s_1 \to s_2 \to s_0$ and back).
+        \item $\beta$ can also occur infinitely often ($s_1 \to s_4 \to s_1$).
+    \end{itemize}
+    Since all conditions are met, such a run exists.
+
+    \textbf{Conclusion:} \emph{$\mathcal{F}_2$ is realizable for $TS$.}
+
+    \bigskip
+
+    \item \textbf{$\mathcal{F}_3 = (\{\{\alpha, \delta\},\ \{\beta\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$}
+
+    \textit{Requirement:} There is a run where (i) at least one of $\alpha$ or $\delta$ occurs infinitely often and $\beta$ occurs infinitely often, (ii) at least one of $\alpha$ or $\beta$ occurs infinitely often, and (iii) $\delta$ occurs infinitely often.
+
+    \textit{Justification:}\\
+    Again, by cycling through $s_1$ using the $\delta$ self-loop and using transitions $s_1 \xrightarrow{\alpha} s_2 \xrightarrow{\alpha} s_0$ and $s_1 \xrightarrow{\beta} s_4 \xrightarrow{\beta} s_1$, we can ensure:
+    \begin{itemize}
+        \item $\alpha$ or $\delta$ infinitely often ($s_1 \to s_2$, $s_1 \to s_1$).
+        \item $\beta$ infinitely often ($s_1 \to s_4 \to s_1$).
+        \item $\delta$ infinitely often ($s_1$ self-loop).
+    \end{itemize}
+    All required conditions are thus satisfiable on an appropriate infinite run.
+
+    \textbf{Conclusion:} \emph{$\mathcal{F}_3$ is realizable for $TS$.}
+\end{enumerate}
+
+\bigskip
+
+\noindent\textbf{Summary:} \\
+All the given fairness assumptions $\mathcal{F}_1$, $\mathcal{F}_2$, and $\mathcal{F}_3$ are realizable for the transition system $TS$ due to the availability of infinite cycles and transitions in the system that allow each of the fairness requirements to be met on some infinite run.
+
+\end{document}
