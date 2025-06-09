@@ -1,11 +1,15 @@
-\documentclass[12pt]{article}
-\usepackage{amsmath, amssymb}
-\usepackage{enumitem}
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{geometry}
 \usepackage{graphicx}
+\usepackage{enumitem}
 \geometry{margin=1in}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
 
-\title{CS 6840: Formal System Design\\Homework Solution\\Exercise 3.18}
+\title{Exercise 3.18: Fairness Assumptions in a Transition System\\
+\large CS 6840 Formal System Design}
 \author{Kevin Bell and Angelie Reyes-Sosa}
 \date{\today}
 
@@ -13,82 +17,79 @@
 
 \maketitle
 
-\section*{Exercise 3.18}
+\section*{Transition System}
 
-\textbf{Consider the following transition system $TS$ (without atomic propositions):}
+Below is the transition system $TS$ considered in Exercise 3.18. (See Figure~\ref{fig:ts}).
 
-\begin{center}
-    \includegraphics[width=0.6\textwidth]{diagram.png}
-\end{center}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{diagram.png}
+    \caption{Transition system $TS$ for Exercise 3.18.}
+    \label{fig:ts}
+\end{figure}
 
-\noindent
-\textbf{Decide which of the following fairness assumptions $\mathcal{F}_i$ are realizable for $TS$. Justify your answers!}
-\begin{itemize}
-    \item[(a)] $\mathcal{F}_1 = (\{\{\alpha\}\},\ \{\{\delta\}\},\ \{\{\alpha, \beta\}\})$
-    \item[(b)] $\mathcal{F}_2 = (\{\{\delta, \alpha\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$
-    \item[(c)] $\mathcal{F}_3 = (\{\{\alpha, \delta\},\ \{\beta\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$
-\end{itemize}
+\section*{Fairness Assumptions to Analyze}
 
-\section*{Solution}
-
-Let a fairness assumption $\mathcal{F} = (\mathcal{F}_1, \mathcal{F}_2, \mathcal{F}_3)$ be \textit{realizable} for $TS$ if there is an infinite run such that for every set $F \in \mathcal{F}_i$ for $i=1,2,3$, at least one transition in $F$ occurs infinitely often on the run.
-
-\bigskip
+For each fairness assumption $F_i = (U_i, S_i, G_i)$, decide if $F_i$ is realizable in $TS$ and justify.
 
 \begin{enumerate}[label=(\alph*)]
-    \item \textbf{$\mathcal{F}_1 = (\{\{\alpha\}\},\ \{\{\delta\}\},\ \{\{\alpha, \beta\}\})$}
-
-    \textit{Requirement:} There is a run where $\alpha$ occurs infinitely often, $\delta$ occurs infinitely often, and at least one of $\alpha$ or $\beta$ occurs infinitely often.
-
-    \textit{Justification:}\\
-    Consider the following infinite run:
-    \begin{itemize}
-        \item Visit $s_1$ infinitely often via self-loop $\delta$.
-        \item Visit $s_2$ and $s_0$ using $\alpha$ transitions: $s_1 \xrightarrow{\alpha} s_2 \xrightarrow{\alpha} s_0 \xrightarrow{\beta} s_1$.
-        \item Traverse the $s_1 \xrightarrow{\beta} s_4 \xrightarrow{\beta} s_1$ cycle to ensure $\beta$ occurs infinitely often if desired.
-    \end{itemize}
-    By cycling through these transitions, both $\alpha$ and $\delta$ can occur infinitely often, and $\alpha$ or $\beta$ (or both) also occur infinitely often.
-
-    \textbf{Conclusion:} \emph{$\mathcal{F}_1$ is realizable for $TS$.}
-
-    \bigskip
-
-    \item \textbf{$\mathcal{F}_2 = (\{\{\delta, \alpha\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$}
-
-    \textit{Requirement:} There is a run where at least one of $\delta$ or $\alpha$ occurs infinitely often, at least one of $\alpha$ or $\beta$ occurs infinitely often, and $\delta$ occurs infinitely often.
-
-    \textit{Justification:}\\
-    The run described in part (a) already ensures that:
-    \begin{itemize}
-        \item $\delta$ occurs infinitely often (by remaining or returning to $s_1$).
-        \item $\alpha$ occurs infinitely often (by moving through $s_1 \to s_2 \to s_0$ and back).
-        \item $\beta$ can also occur infinitely often ($s_1 \to s_4 \to s_1$).
-    \end{itemize}
-    Since all conditions are met, such a run exists.
-
-    \textbf{Conclusion:} \emph{$\mathcal{F}_2$ is realizable for $TS$.}
-
-    \bigskip
-
-    \item \textbf{$\mathcal{F}_3 = (\{\{\alpha, \delta\},\ \{\beta\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$}
-
-    \textit{Requirement:} There is a run where (i) at least one of $\alpha$ or $\delta$ occurs infinitely often and $\beta$ occurs infinitely often, (ii) at least one of $\alpha$ or $\beta$ occurs infinitely often, and (iii) $\delta$ occurs infinitely often.
-
-    \textit{Justification:}\\
-    Again, by cycling through $s_1$ using the $\delta$ self-loop and using transitions $s_1 \xrightarrow{\alpha} s_2 \xrightarrow{\alpha} s_0$ and $s_1 \xrightarrow{\beta} s_4 \xrightarrow{\beta} s_1$, we can ensure:
-    \begin{itemize}
-        \item $\alpha$ or $\delta$ infinitely often ($s_1 \to s_2$, $s_1 \to s_1$).
-        \item $\beta$ infinitely often ($s_1 \to s_4 \to s_1$).
-        \item $\delta$ infinitely often ($s_1$ self-loop).
-    \end{itemize}
-    All required conditions are thus satisfiable on an appropriate infinite run.
-
-    \textbf{Conclusion:} \emph{$\mathcal{F}_3$ is realizable for $TS$.}
+    \item $F_1 = (\{\{\alpha\}\},\ \{\{\delta\}\},\ \{\{\alpha, \beta\}\})$
+    \item $F_2 = (\{\{\delta, \alpha\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$
+    \item $F_3 = (\{\{\alpha, \delta\},\ \{\beta\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$
 \end{enumerate}
 
-\bigskip
+\section*{Solutions and Justifications}
 
-\noindent\textbf{Summary:} \\
-All the given fairness assumptions $\mathcal{F}_1$, $\mathcal{F}_2$, and $\mathcal{F}_3$ are realizable for the transition system $TS$ due to the availability of infinite cycles and transitions in the system that allow each of the fairness requirements to be met on some infinite run.
+\subsection*{(a) $F_1 = (\{\{\alpha\}\},\ \{\{\delta\}\},\ \{\{\alpha, \beta\}\})$}
+
+\textbf{Not realizable.}
+
+\textit{Reasoning:} The unconditional fairness constraint $U_1 = \{\{\alpha\}\}$ requires that $\alpha$ must occur infinitely often on any fair path. However, consider the strongly connected component (SCC) formed by $\{s_1, s_4\}$:
+\begin{itemize}
+    \item In this SCC, the only available transitions are $\delta$ (self-loop at $s_1$ or $s_4 \rightarrow s_1$) and $\beta$ ($s_1 \rightarrow s_4$).
+    \item $\alpha$ transitions are \textbf{never enabled} in this SCC.
+    \item Therefore, there exist infinite fair paths (e.g., repeatedly looping between $s_1$ and $s_4$ via $\delta$ and $\beta$) where $\alpha$ never occurs, violating the unconditional fairness requirement.
+\end{itemize}
+Thus, $F_1$ is \textbf{not realizable}.
+
+\subsection*{(b) $F_2 = (\{\{\delta, \alpha\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$}
+
+\textbf{Realizable.}
+
+\textit{Reasoning:} Here, the unconditional fairness is $U_2 = \{\{\delta, \alpha\}\}$, meaning at least one of $\delta$ or $\alpha$ must occur infinitely often. Consider the SCC $\{s_1, s_4\}$:
+\begin{itemize}
+    \item Infinite paths such as $(s_1\overset{\beta}{\to} s_4\overset{\delta}{\to} s_1)^\omega$ will visit $\delta$ infinitely often.
+    \item $\alpha$ may never occur, but $\delta$ suffices to satisfy $U_2$.
+    \item Strong and global fairness conditions are also met since $\beta$ and $\delta$ transitions are always enabled in the SCC and taken infinitely often.
+\end{itemize}
+Thus, $F_2$ is \textbf{realizable}.
+
+\subsection*{(c) $F_3 = (\{\{\alpha, \delta\},\ \{\beta\}\},\ \{\{\alpha, \beta\}\},\ \{\{\delta\}\})$}
+
+\textbf{Realizable.}
+
+\textit{Reasoning:} Here, unconditional fairness $U_3$ requires that at least one from $\{\alpha, \delta\}$ and at least one from $\{\beta\}$ occurs infinitely often. In the SCC $\{s_1, s_4\}$:
+\begin{itemize}
+    \item $(s_1 \overset{\beta}{\to} s_4 \overset{\delta}{\to} s_1)^\omega$ yields $\beta$ and $\delta$ infinitely often.
+    \item Thus, both sets in $U_3$ are satisfied.
+    \item The strong and global fairness requirements are also satisfied for similar reasons as above.
+\end{itemize}
+Thus, $F_3$ is \textbf{realizable}.
+
+\section*{Summary Table}
+
+\begin{center}
+\begin{tabular}{|c|c|p{8cm}|}
+\hline
+Fairness & Realizable? & Justification \\
+\hline
+$F_1$ & No & SCC $\{s_1, s_4\}$ can be reached where $\alpha$ never occurs, violating unconditional fairness. \\
+\hline
+$F_2$ & Yes & SCC $\{s_1, s_4\}$ reachable, $\delta$ occurs infinitely often, satisfying fairness. \\
+\hline
+$F_3$ & Yes & SCC $\{s_1, s_4\}$ reachable, $\beta$ and $\delta$ both occur infinitely often. \\
+\hline
+\end{tabular}
+\end{center}
 
 \end{document}
